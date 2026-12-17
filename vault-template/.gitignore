@@ -1,0 +1,7 @@
+# Obsidian: Fensterzustand und Papierkorb nicht versionieren
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+# Rohausgaben der automatischen Laeufe
+AI/Logs/Automatik/*.txt
+AI/Logs/Automatik/*.log

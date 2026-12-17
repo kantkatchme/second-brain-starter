@@ -1,0 +1,19 @@
+# Beispiel fuer %USERPROFILE%\.codex\config.toml
+# Nur noetig fuer Weg B in docs\02-Gmail-und-Kalender.md (eigener Google-Zugang
+# per MCP-Server). Fuer Weg A (Plugins in der App) brauchst du diese Datei nicht.
+#
+# Den Block unten in die bestehende config.toml kopieren (Datei anlegen, falls
+# sie fehlt). Die ChatGPT-Desktop-App, die Codex CLI und "codex exec" lesen
+# dieselbe Datei.
+
+[mcp_servers.google]
+command = "uvx"
+# "--read-only" zuerst drinlassen: dann kann Codex Mails und Termine nur lesen.
+# Spaeter entfernen, wenn Entwuerfe oder Termine angelegt werden sollen.
+args = ["workspace-mcp", "--tools", "gmail", "calendar", "--read-only"]
+# Die Zugangsdaten stehen NICHT in dieser Datei, sondern als Benutzer-
+# Umgebungsvariablen (setx, siehe Anleitung). Codex reicht sie nur weiter.
+env_vars = ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET"]
+# Der erste Start laedt Pakete herunter und braucht laenger als die
+# Standard-10-Sekunden.
+startup_timeout_sec = 120
